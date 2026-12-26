@@ -1,0 +1,1 @@
+{"seed": 17, "iterations": 1500, "rollout_depth": 4, "uct_c": 1.41421356237, "reward": "1 if exact constrained answer reached else 0", "stop": "solution found or iteration/time budget exhausted"}

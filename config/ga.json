@@ -1,0 +1,1 @@
+{"seed": 23, "population_size": 24, "generations": 30, "elite_count": 3, "mutation_rate": 0.18, "fitness": "valid_success_rate - 0.0001*mean_expansions - 0.001*mean_steps", "components": ["reachable", "target_type", "branching"]}

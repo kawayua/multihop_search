@@ -1,0 +1,74 @@
+{
+  "train": {
+    "samples": 60984,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "specificity": 1.0,
+    "confusion_matrix": {
+      "tp": 26136,
+      "tn": 34848,
+      "fp": 0,
+      "fn": 0
+    },
+    "threshold": 0.5,
+    "feature_names": [
+      "prefix_valid",
+      "entity_type_valid",
+      "no_repeat",
+      "completion_reachable",
+      "target_match",
+      "normalized_depth",
+      "historical_success"
+    ]
+  },
+  "valid": {
+    "samples": 20461,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "specificity": 1.0,
+    "confusion_matrix": {
+      "tp": 8768,
+      "tn": 11693,
+      "fp": 0,
+      "fn": 0
+    },
+    "threshold": 0.5,
+    "feature_names": [
+      "prefix_valid",
+      "entity_type_valid",
+      "no_repeat",
+      "completion_reachable",
+      "target_match",
+      "normalized_depth",
+      "historical_success"
+    ]
+  },
+  "test": {
+    "samples": 20321,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "specificity": 1.0,
+    "confusion_matrix": {
+      "tp": 8709,
+      "tn": 11612,
+      "fp": 0,
+      "fn": 0
+    },
+    "threshold": 0.5,
+    "feature_names": [
+      "prefix_valid",
+      "entity_type_valid",
+      "no_repeat",
+      "completion_reachable",
+      "target_match",
+      "normalized_depth",
+      "historical_success"
+    ]
+  }
+}

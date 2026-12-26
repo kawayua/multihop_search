@@ -1,0 +1,38 @@
+__pycache__/
+.pytest_cache/
+multihop-web-pytest-*/
+*.py[cod]
+
+# Original MovieLens data is downloaded separately.
+/ml-latest-small/
+/data/questions.json
+
+# Full per-run records and shard checkpoints are reproducible experiment artifacts.
+/results/**/per_question.csv
+/results/**/records.jsonl
+/results/**/worker_logs/
+/results/**/shards/
+/results/**/DONE
+/results/**/run_config.json
+/results/**/run_metadata.json
+/results/**/ablations.csv
+/results/**/ga_history.json
+/results/**/path_value_model.json
+/results/**/model_validation.json
+/results/**/rule_events.json
+/results/**/mcts_per_run.csv
+/results/**/hybrid_ablation_per_question.csv
+/results/**/mcts_traces/
+/results/**/classifier_misclassified_cases.json
+/results/**/overprune_cases.json
+/results/**/hybrid_ablation_status.json
+
+# Temporary test runs and exploratory smoke results are reproducible locally.
+/results/pytest_*/
+/results/formal_smoke_*/
+/results/shard_smoke_*/
+/results/formal_20261221T052420Z/
+/results/search_*.json
+/results/search_*.dot
+/results/trace_*.json
+/results/question_results.csv

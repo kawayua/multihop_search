@@ -1,0 +1,23 @@
+{
+  "train_valid": {
+    "path": 0,
+    "entity_path": 1,
+    "prefix": 0,
+    "start": 0,
+    "relation_template": 4
+  },
+  "train_test": {
+    "path": 0,
+    "entity_path": 1,
+    "prefix": 0,
+    "start": 0,
+    "relation_template": 4
+  },
+  "valid_test": {
+    "path": 0,
+    "entity_path": 1,
+    "prefix": 0,
+    "start": 0,
+    "relation_template": 4
+  }
+}

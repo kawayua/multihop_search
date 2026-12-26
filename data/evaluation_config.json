@@ -1,0 +1,19 @@
+{
+  "dataset": "MovieLens ml-latest-small",
+  "input_files": ["movies.csv", "ratings.csv"],
+  "min_user_ratings": 5,
+  "min_movie_ratings": 5,
+  "like_threshold": 4.0,
+  "inverse_relations": true,
+  "allowed_relation_patterns": {
+    "2": ["LIKES", "HAS_GENRE"],
+    "3": ["LIKES", "HAS_GENRE", "HAS_GENRE_REV"],
+    "4": ["LIKES", "HAS_GENRE", "HAS_GENRE_REV", "RELEASED_IN"]
+  },
+  "methods": ["bfs", "astar_zero", "astar"],
+  "max_hops": 4,
+  "expansion_budget": 100000,
+  "expansion_definition": "从一个弹出状态枚举其合法候选后继，计为一次扩展；发现、入队和目标检查不单独计数。",
+  "target_definition": "答案实体属于允许答案集合且路径长度等于题目预期跳数。",
+  "timing_scope": "每题单次搜索调用的 wall-clock 时间，不包含图谱构建、题集加载和图表绘制。"
+}

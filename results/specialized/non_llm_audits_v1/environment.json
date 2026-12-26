@@ -1,0 +1,8 @@
+{
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cwd": "D:\\big-third-up\\rengongzhineng\\shiyan2\\multihop_search",
+  "temp": "C:\\Users\\y'y\\AppData\\Local\\Temp",
+  "command": "python run_non_llm_audits.py",
+  "llm_calls": 0
+}

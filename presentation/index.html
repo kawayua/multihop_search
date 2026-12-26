@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识图谱多跳搜索 · MovieLens</title>
+<style>
+:root{color-scheme:light;--canvas:#f5f7f8;--surface:#fff;--ink:#202a32;--muted:#546371;--line:#d8dfe5;--accent:#11685f;--tint:#e7f3f1;--warn:#874822}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif}main,.bar{width:min(1160px,calc(100% - 48px));margin:auto}.top{background:var(--surface);border-bottom:1px solid var(--line)}.bar{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:700}.local,.eyebrow,.code,output{font-family:ui-monospace,Consolas,monospace}.local,.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent)}main{padding:30px 0 24px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.eyebrow{margin:0 0 6px;font-weight:700}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;line-height:1.25;margin-bottom:8px}h2{font-size:19px}h3{font-size:15px}.muted,small{color:var(--muted)}.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);white-space:nowrap}.stats strong{color:var(--ink);font-variant-numeric:tabular-nums}.workspace{display:grid;grid-template-columns:minmax(275px,.85fr) minmax(0,1.65fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0}.inner{padding:20px}.divider{border-top:1px solid var(--line)}.examples{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.examples button{padding:4px 9px;font-size:13px;background:var(--surface);color:var(--accent);border:1px solid var(--line)}.examples button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);font-weight:700}label{display:block;font-weight:650;margin:12px 0 5px}select,button{font:inherit;border-radius:6px}select{width:100%;min-height:40px;padding:6px 9px;border:1px solid #8997a2;background:var(--surface);color:var(--ink);text-overflow:ellipsis}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.run{width:100%;min-height:42px;margin-top:16px;background:var(--accent);color:white;border:0;font-weight:700}.brief{margin-top:12px;padding:12px;border-radius:6px;background:var(--canvas);overflow-wrap:anywhere}.brief .code{color:var(--accent);font-size:12px;display:block;margin-top:6px}.result-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.badge{font-size:13px;border-radius:6px;padding:4px 8px;background:var(--canvas);color:var(--muted);text-align:center}.badge.ok{background:var(--tint);color:var(--accent)}.badge.warn{color:var(--warn);background:#fff2e6}.answer{font-size:clamp(22px,3vw,32px);line-height:1.25;font-weight:700;overflow-wrap:anywhere;margin:12px 0 5px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}.metrics div{padding:12px 14px}.metrics div+div{border-left:1px solid var(--line)}dt{font-size:13px;color:var(--muted)}dd{margin:2px 0 0;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.path{list-style:none;padding:0;margin:10px 0 0}.path li{display:grid;grid-template-columns:136px minmax(0,1fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:46px;padding:7px 0;overflow-wrap:anywhere}.path li:last-child{border-bottom:0}.path .edge{font:12px ui-monospace,Consolas,monospace;color:var(--accent)}.path .node small{margin-left:6px}.foot{margin-top:14px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:760px){main,.bar{width:calc(100% - 28px)}main{padding-top:18px}.intro{display:block}.stats{margin-top:10px}.workspace{grid-template-columns:1fr}.inner{padding:16px}}@media(max-width:400px){.path li{grid-template-columns:104px minmax(0,1fr)}.metrics div{padding:9px}.metrics dd{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><span class="brand">MovieLens · 搜索实验室</span><span class="local">本地演示 / 非 LLM</span></div></header>
+<main>
+  <div class="intro"><div><p class="eyebrow">人工智能课程项目 / 知识图谱</p><h1>知识图谱多跳搜索</h1><p class="muted">沿指定关系寻找答案，并查看每一步的图谱证据。</p></div><div class="stats" id="stats"></div></div>
+  <div class="workspace">
+    <section class="panel inner" aria-labelledby="setup-title">
+      <h2 id="setup-title">搜索设置</h2>
+      <div class="examples" id="examples" aria-label="快捷样例"></div>
+      <form id="form">
+        <fieldset id="controls" disabled style="border:0;margin:0;padding:0;min-width:0">
+          <label for="question">测试题</label><select id="question"></select>
+          <div class="brief"><p id="prompt">正在读取测试题…</p><span class="code" id="pattern"></span></div>
+          <label for="method">搜索算法</label><select id="method"></select>
+          <button class="run" id="run" type="submit">运行搜索</button>
+        </fieldset>
+      </form>
+      <p class="foot" id="budget"></p>
+    </section>
+    <section class="panel" aria-labelledby="result-title" id="result">
+      <div class="inner"><div class="result-top"><h2 id="result-title">搜索结果</h2><span class="badge" id="status" role="status">等待运行</span></div><p class="answer" id="answer">—</p><p class="muted" id="detail">选择题目和算法后，点击「运行搜索」。</p></div>
+      <dl class="metrics divider"><div><dt>扩展节点</dt><dd id="expansions">—</dd></div><div><dt>搜索耗时</dt><dd id="elapsed">—</dd></div><div><dt>证据跳数</dt><dd id="hops">—</dd></div></dl>
+      <div class="inner divider"><h3>证据路径</h3><ol class="path" id="path"></ol><p class="muted" id="empty-path">运行成功后，此处将逐边展示证据路径。</p></div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const text = (id, value) => { byId(id).textContent = value; };
+const number = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+const format = value => number.format(value);
+const kinds = {multi_branch:'正题', unanswerable_type_constraint:'类型负例', dead_end:'死路负例'};
+const statuses = {found:'找到候选答案', no_solution:'无解', expansion_budget_exhausted:'扩展预算耗尽', iteration_budget_exhausted:'迭代预算耗尽', time_budget_exhausted:'时间预算耗尽'};
+let questions = new Map();
+
+async function get(url) {
+  const response = await fetch(url);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  return data;
+}
+function status(label, tone = '') {
+  byId('status').className = `badge ${tone}`;
+  text('status', label);
+}
+function clearResult() {
+  for (const id of ['answer','expansions','elapsed','hops']) text(id, '—');
+  byId('path').replaceChildren();
+  byId('empty-path').hidden = false;
+  text('empty-path', '运行成功后，此处将逐边展示证据路径。');
+  text('detail', '选择题目和算法后，点击「运行搜索」。');
+  status('等待运行');
+}
+function showQuestion() {
+  const q = questions.get(byId('question').value);
+  text('prompt', q.question);
+  text('pattern', `${q.start} · ${q.expected_hops} 跳 · 目标 ${q.target_type}`);
+  for (const button of byId('examples').children) button.setAttribute('aria-pressed', String(button.dataset.id === q.id));
+  clearResult();
+}
+function pathRow(edge, id, title) {
+  const row = document.createElement('li');
+  const relation = document.createElement('span');
+  relation.className = 'edge'; relation.textContent = edge;
+  const node = document.createElement('span');
+  node.className = 'node'; node.textContent = title;
+  if (id !== title) { const code = document.createElement('small'); code.textContent = id; node.append(code); }
+  row.append(relation, node);
+  return row;
+}
+byId('question').addEventListener('change', showQuestion);
+byId('method').addEventListener('change', clearResult);
+byId('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (byId('controls').disabled) return;
+  const question = byId('question').value;
+  const method = byId('method').value;
+  clearResult();
+  status('搜索中…');
+  text('detail', '正在调用本地搜索算法。');
+  byId('controls').disabled = true;
+  for (const item of byId('examples').children) item.disabled = true;
+  try {
+    const result = await get(`/api/search?${new URLSearchParams({question,method})}`);
+    const found = result.status === 'found';
+    status(found && result.verified ? '路径校验通过' : statuses[result.status] ?? result.status, found && result.verified ? 'ok' : 'warn');
+    text('expansions', format(result.expansions));
+    text('elapsed', `${format(result.elapsed_ms)} ms`);
+    text('hops', found ? format(result.hops) : '—');
+    if (found) {
+      text('answer', result.answer_label);
+      text('detail', result.verified ? `${result.answer} · 已逐边核对图谱，并与测试集金标匹配。` : `${result.answer} · 候选路径未通过测试集校验。`);
+      byId('empty-path').hidden = true;
+      const [first] = result.path;
+      byId('path').append(pathRow('起点',first.head,first.head_label), ...result.path.map(edge => pathRow(`→ ${edge.relation}`,edge.tail,edge.tail_label)));
+    } else {
+      const noSolution = result.status === 'no_solution';
+      text('answer', noSolution ? '无满足约束的答案' : '未返回完整答案');
+      text('detail', noSolution ? '搜索结束，未找到满足关系模式与目标类型的路径。' : '搜索达到本次运行上限，不能据此判定无解。');
+      text('empty-path', '本次搜索没有返回可展示的完整证据路径。');
+    }
+  } catch (error) {
+    status('请求失败', 'warn');
+    text('detail', `搜索未完成：${error.message}。请确认本地服务仍在运行后重试。`);
+  } finally {
+    byId('controls').disabled = false;
+    for (const item of byId('examples').children) item.disabled = false;
+  }
+});
+
+(async () => {
+  try {
+    const data = await get('/api/catalog');
+    questions = new Map(data.questions.map(q => [q.id,q]));
+    const stat = byId('stats');
+    for (const [value,label] of [[data.graph.entities,' 实体'],[data.graph.triples,' 三元组'],[questions.size,' 测试题']]) {
+      const entry = document.createElement('span'); const count = document.createElement('strong');
+      count.textContent = format(value); entry.append(count,label); stat.append(entry);
+    }
+    for (const q of questions.values()) byId('question').add(new Option(`${q.id} · ${q.expected_hops} 跳 · ${kinds[q.category] ?? q.category} · ${q.start}`,q.id));
+    for (const [id,label] of Object.entries(data.methods)) byId('method').add(new Option(label,id));
+    for (const id of data.examples.filter(id => questions.has(id))) {
+      const q = questions.get(id); const button = document.createElement('button');
+      button.type = 'button'; button.dataset.id = id;
+      button.textContent = q.category === 'multi_branch' ? `${q.expected_hops} 跳正题` : kinds[q.category];
+      button.addEventListener('click', () => { byId('question').value = id; showQuestion(); });
+      byId('examples').append(button);
+    }
+    text('budget', `预算：${format(data.budget.expansions)} 次扩展 / ${format(data.budget.time_ms)} ms；MCTS 最多 ${format(data.budget.iterations)} 次迭代。`);
+    showQuestion();
+    byId('controls').disabled = false;
+  } catch {
+    status('初始化失败','warn');
+    text('prompt','无法加载测试题，请确认本地服务正常后刷新页面。');
+  }
+})();
+</script>
+</body>
+</html>

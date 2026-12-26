@@ -1,0 +1,8 @@
+{
+  "seed": 17,
+  "budget": {"expansions": 100000, "mcts_iterations": 1500},
+  "methods": ["bfs", "astar_zero", "astar", "ga_astar", "mcts", "classifier", "expert", "hybrid", "llm_hybrid"],
+  "dataset": {"train": 0.6, "valid": 0.2, "test": 0.2, "split_unit": "start_entity"},
+  "timing_repeats": 5,
+  "expert_mode": "soft"
+}

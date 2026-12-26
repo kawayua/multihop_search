@@ -1,0 +1,11 @@
+{
+  "rule_ids": [
+    "relation_pattern_mismatch",
+    "repeated_entity_cycle",
+    "no_legal_completion_to_target"
+  ],
+  "hard_rules": [
+    "relation_pattern_mismatch"
+  ],
+  "note": "A* reachability pruning is audited separately from expert rules"
+}

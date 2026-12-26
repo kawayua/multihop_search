@@ -1,0 +1,70 @@
+{
+  "generation_version": "formal-v3",
+  "seed": 41,
+  "split_unit": "start_user",
+  "train": {
+    "questions": 2555,
+    "unique_starts": 365,
+    "hops": {
+      "2": 730,
+      "3": 730,
+      "4": 1095
+    },
+    "categories": {
+      "dead_end": 365,
+      "multi_branch": 1095,
+      "unanswerable_type_constraint": 1095
+    },
+    "relation_patterns": [
+      "LIKES -> HAS_GENRE",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> DEAD_END",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> RELEASED_IN"
+    ]
+  },
+  "valid": {
+    "questions": 854,
+    "unique_starts": 122,
+    "hops": {
+      "2": 244,
+      "3": 244,
+      "4": 366
+    },
+    "categories": {
+      "dead_end": 122,
+      "multi_branch": 366,
+      "unanswerable_type_constraint": 366
+    },
+    "relation_patterns": [
+      "LIKES -> HAS_GENRE",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> DEAD_END",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> RELEASED_IN"
+    ]
+  },
+  "test": {
+    "questions": 854,
+    "unique_starts": 122,
+    "hops": {
+      "2": 244,
+      "3": 244,
+      "4": 366
+    },
+    "categories": {
+      "dead_end": 122,
+      "multi_branch": 366,
+      "unanswerable_type_constraint": 366
+    },
+    "relation_patterns": [
+      "LIKES -> HAS_GENRE",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> DEAD_END",
+      "LIKES -> HAS_GENRE -> HAS_GENRE_REV -> RELEASED_IN"
+    ]
+  },
+  "leakage": {
+    "train_valid_start_overlap": 0,
+    "train_test_start_overlap": 0,
+    "valid_test_start_overlap": 0
+  }
+}

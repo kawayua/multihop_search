@@ -1,0 +1,13 @@
+{
+  "model": "测试deepseek-v4.1-flash-1214",
+  "endpoint": "https://ws-gr0fiv0d95lv20nj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "endpoint_env": "MULTIHOP_LLM_ENDPOINT",
+  "api_key_env": "MULTIHOP_LLM_API_KEY",
+  "timeout_seconds": 8,
+  "retries": 1,
+  "temperature": 0,
+  "prompt_version": "node-score-v1",
+  "node_score_only": true,
+  "fallback": "local_graph_and_expert_rules",
+  "cost_status": "report provider usage; pricing not embedded"
+}

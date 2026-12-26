@@ -1,0 +1,7 @@
+﻿mode,rule_id,trigger_count
+hard,no_legal_completion_to_target,26261
+hard,relation_pattern_mismatch,43459
+hard,repeated_entity_cycle,741
+soft,no_legal_completion_to_target,26259
+soft,relation_pattern_mismatch,43458
+soft,repeated_entity_cycle,740
